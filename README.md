@@ -1,6 +1,6 @@
 # SkyDesk
 
-Minimal, native Linux / Omarchy (Hyprland) floating top-bar desktop operator powered by **NVIDIA NIM** free models (default: `nvidia/nemotron-3.5-super-vl-120b-a12b`).
+**SkyDesk** is a free Linux desktop operator for Omarchy/Hyprland: a minimal, native floating top bar powered by **NVIDIA NIM** free models (default: `nvidia/nemotron-3.5-super-vl-120b-a12b`).
 
 ## Features
 - **Floating Top Bar Only** (`GTK4` + `gtk4-layer-shell`, Wayland `OVERLAY` layer, `0%` idle CPU)
@@ -26,3 +26,17 @@ skydesk history       # Show recent runs from local history (newest first)
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## 🆓 Free alternative to paid tools
+
+SkyDesk is free to use with free NVIDIA NIM models. It replaces paid desktop AI-operator subscriptions with a local Linux top bar:
+
+| Paid tool | What people pay for | Free alternative in SkyDesk |
+| :--- | :--- | :--- |
+| **ChatGPT Pro / Operator** | Subscription for a computer-use desktop agent | Free floating top bar that runs goals on Omarchy/Hyprland with any free NIM model |
+| **Claude Max / Computer Use** | Paid subscription for desktop automation | Free ask-first agent with instant stop and local run history |
+| **Microsoft Copilot Pro** | Paid AI assistant subscription | Free Wayland-native operator with keyring-secured API keys |
+| **Google Gemini AI Pro** | Paid AI plan with agent features | Free model picker, rate limiter and zero-400 NIM client |
+| **Paid desktop automation suites** | Licenses for GUI automation tools | Free CLI commands (`toggle`, `run`, `stop`, `history`) and no subscription |
