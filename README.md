@@ -1,18 +1,33 @@
+<img src=".github/readme-cover.svg" width="100%" alt="SkyDesk — A desktop agent in one bar." />
+
+[Screen privacy](#guide-1)　·　[Usage](#guide-2)　·　[Tests](#guide-3)
+
 # SkyDesk
 
-**SkyDesk** is a free Linux desktop operator for Omarchy/Hyprland: a minimal, native floating top bar powered by **NVIDIA NIM** free models (default: `nvidia/nemotron-3.5-super-vl-120b-a12b`).
+SkyDesk puts a floating GTK4 bar on Omarchy and Hyprland. Use `skydesk toggle` to show it, `skydesk stop` to interrupt a goal and `skydesk history` to review recent runs. Read the screen privacy note first.
+
+> **Screen sharing**  
+> The default cloud provider can receive a screenshot and active-window details. Close sensitive windows before starting a goal.
+
+<sub>I built this project with substantial help from AI tools, from early design through code and revisions.</sub>
+
+---
 
 ## Features
-- **Floating Top Bar Only** (`GTK4` + `gtk4-layer-shell`, Wayland `OVERLAY` layer, `0%` idle CPU)
+- **Floating Top Bar Only** (`GTK4` + `gtk4-layer-shell`, Wayland `OVERLAY` layer)
 - **Zero-400 NVIDIA NIM Client**: compact JPEG screen capture (`<=1280px`), latest-screenshot-only history, flat tool schema, and automatic fallback to JSON-in-content mode if a model rejects `tools`
 - **40 RPM Sliding-Window Rate Limiter**: enforces `rpm_limit` (default `40`) with minimum spacing (`1.5s`), live counter, `429` backoff, and instant cancel
 - **Ask-first by default** with an optional hands-free toggle and instant `Esc` / `SUPER + ALT + ESCAPE` kill switch
 - **Any free NIM model**: live `/v1/models` refresh + manual model ID entry
 - **Secure key storage**: GNOME Keyring via `secret-tool` (never written to plaintext config)
 
+<a name="guide-1"></a>
+
 ## Screen privacy
 
 Each model step sends a compressed screenshot (up to 1280 px) and active-window details to the configured provider. The default NVIDIA NIM provider is cloud-hosted; use a trusted local provider before running goals on sensitive screens.
+
+<a name="guide-2"></a>
 
 ## Usage
 ```bash
@@ -21,6 +36,8 @@ skydesk stop          # Stop current task immediately (Super+Alt+Escape)
 skydesk run "..."     # Run a goal directly from CLI
 skydesk history       # Show recent runs from local history (newest first)
 ```
+
+<a name="guide-3"></a>
 
 ## Tests
 ```bash
