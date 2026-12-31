@@ -1,6 +1,6 @@
 <img src=".github/readme-cover.svg" width="100%" alt="SkyDesk — A desktop agent in one bar." />
 
-[Screen privacy](#guide-1)　·　[Usage](#guide-2)　·　[Tests](#guide-3)
+[Visual tour](#tour)　·　[Screen privacy](#guide-1)　·　[Usage](#guide-2)　·　[Tests](#guide-3)
 
 # SkyDesk
 
@@ -12,6 +12,18 @@ SkyDesk puts a floating GTK4 bar on Omarchy and Hyprland. Use `skydesk toggle` t
 <sub>I built this project with substantial help from AI tools, from early design through code and revisions.</sub>
 
 ---
+
+<a name="tour"></a>
+
+## The floating bar and provider panel
+
+<a href=".github/walkthrough.jpg"><img src=".github/walkthrough.jpg" width="100%" alt="Compact SkyDesk goal bar above the provider and model settings." /></a>
+
+<sub>UI illustration based on the GTK controls in [ui.py](skydesk/ui.py). No desktop session or credentials are shown.</sub>
+
+1. Run `skydesk toggle` to open the bar.
+2. Choose **Providers** and check the endpoint, model and screen-sharing implications.
+3. Enter a goal and monitor **Activity**. Use `skydesk stop` to interrupt a run.
 
 ## Features
 - **Floating Top Bar Only** (`GTK4` + `gtk4-layer-shell`, Wayland `OVERLAY` layer)
